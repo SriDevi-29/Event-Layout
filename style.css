@@ -1,0 +1,884 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            --header-bg: #1e141d;
+            --footer-bg: #4b2c4e;
+            --accent-green: #82CD47;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: #f9f9f9;
+        }
+
+        /* --- HEADER SECTION --- */
+        .main-header {
+            background-color: var(--header-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            height: 90px;
+            color: var(--white);
+            /* position: sticky; */
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 60px; /* Pixel perfect size to avoid stretching */
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            line-height: 1;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand-name small {
+            font-weight: 400;
+            font-size: 0.65rem;
+            letter-spacing: 3.5px;
+            color: #d1b3d1;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        /* The stylish cursive 'Home' link */
+        .nav-links a.active {
+            color: var(--accent-green);
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px;
+            font-weight: 400;
+            margin-right: 25px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-bar {
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 25px;
+            padding: 6px 15px;
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            outline: none;
+            width: 130px;
+            font-size: 14px;
+        }
+
+        .user-icon {
+            font-size: 1.6rem;
+            cursor: pointer;
+            opacity: 0.9;
+        }
+
+        
+        /* --- HERO STYLES (NEW DEEPTHI EVENT MATCH) --- */
+.funner-hero {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    line-height: 0; /* image sizing padding fix */
+}
+
+.hero-container {
+    position: relative;
+    width: 100%;
+    /* Intha height dynamic-ah manage panna intha formula nallathu for aspect ratio */
+    height: calc(100vw * 0.5); /* Assume initial ratio from image */
+    min-height: 400px;
+}
+
+.hero-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* image crop aagathu perfect-ah */
+    object-position: center;
+}
+
+/* OVERLAY FOR TEXT AND BUTTON */
+.hero-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* top alignment for text & button */
+    padding: 50px; /* margin from image edge */
+    z-index: 10;
+}
+
+/* LEFT SIDE TEXTS */
+.left-hero-text h1 {
+    font-family: 'Great Vibes', cursive; /* Elegant cursive style */
+    color: var(--white);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-size: 32px; /* adjust size based on screen */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* for readability */
+}
+
+/* RIGHT SIDE BUTTON */
+.right-hero-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.book-call-btn {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    background-color: var(--white);
+    color: #1e141d; /* matching deep purple */
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.book-call-btn:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+/* Specific scaling rules kku support - example: landscape vs portrait view */
+@media (max-width: 1024px) {
+    .left-hero-text h1 { font-size: 26px; }
+    .hero-container { height: calc(100vw * 0.6); } /* adjustment for taller aspect */
+}
+
+
+/* PARTNERS SECTION STYLES */
+.partners-section {
+    padding: 80px 20px;
+    background-color: #fdfaf7; /* Light creamy background as per image */
+    text-align: center;
+}
+
+.partners-title {
+    font-family: 'Montserrat', sans-serif; /* Clean font */
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 60px;
+    letter-spacing: 0.5px;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 6 items in first row */
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+/* Second row has 5 items, centered */
+.partners-grid.second-row {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 900px;
+    margin-top: 50px;
+}
+
+.partner-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.partner-item:hover {
+    transform: translateY(-5px);
+}
+
+/* Icon Styles */
+.partner-item i {
+    font-size: 40px; /* Size of the icons */
+    color: #1e141d; /* Deep dark purple/black color */
+    margin-bottom: 15px;
+}
+
+/* Label Styles (Cursive font like image) */
+.partner-item p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 20px;
+    color: #4b2c4e;
+    margin: 0;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+    .partners-grid, .partners-grid.second-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+    .partners-title {
+        font-size: 18px;
+    }
+}
+
+
+/* Background and Font Setup */
+body {
+    background-color: #f4f4f9; /* Light grayish background as seen in photo */
+    font-family: 'Serif', 'Georgia', serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.features-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.features-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Feature Box Styling */
+.feature-box {
+    background-color: #d1d1e9; /* Light purple/lavender box */
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    min-height: 180px;
+}
+
+.feature-box h3 {
+    color: #4a4a8a; /* Darker purple for headings */
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    margin-top: 0;
+}
+
+.feature-box p {
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Center Image Styling */
+.center-images {
+    flex: 1.2; /* Slightly wider for the images */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.circle-image-container {
+    width: 300px;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 50%; /* Perfect Circle */
+}
+
+.circle-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rect-image-container {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.rect-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Responsive adjustment */
+@media (max-width: 900px) {
+    .features-container {
+        flex-direction: column;
+    }
+    .center-images {
+        order: -1; /* Move images to top on mobile */
+    }
+}
+
+
+/* General Setup */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #fdfaf5; /* Subtle off-white background */
+    font-family: 'Kurale', serif; /* Matching the curly serif font */
+    color: #4a3728; /* Deep brownish text color */
+}
+
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* The Headline Quote */
+.main-quote {
+    font-size: 2.2rem;
+    font-weight: 500;
+    margin-bottom: 50px;
+    letter-spacing: 0.5px;
+}
+
+/* Grid Layout */
+.event-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Event Card Styling */
+.event-card {
+    width: calc(25% - 30px); /* 4 items per row minus gap */
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Image Styling - Pixel Perfect Corners */
+.img-container {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 25px; /* Significant rounding like the image */
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Label Styling */
+.event-card p {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Specific Row 2 spacing */
+.event-grid > :nth-child(n+5) {
+    margin-top: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .event-card {
+        width: calc(50% - 30px);
+    }
+}
+
+.stats-section {
+    padding: 60px 20px;
+    background-color: #fdfaf5; /* Matching the previous section background */
+    text-align: center;
+    font-family: 'Kurale', serif;
+    color: #333;
+}
+
+.stats-headline {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 60px;
+    color: #2c2c2c;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Aligns icons/text to the bottom for a clean line */
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 10px;
+}
+
+.stat-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Icon Styling */
+.icon-box {
+    font-size: 4rem; /* Large icons like the image */
+    margin-bottom: 20px;
+    color: #333;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+/* Number Styling */
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 10px 0 5px 0;
+    color: #2c2c2c;
+}
+
+/* Label Styling */
+.stat-label {
+    font-size: 1.1rem;
+    margin: 0;
+    color: #555;
+    white-space: nowrap; /* Prevents text from breaking weirdly */
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+    .stats-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .stats-headline {
+        font-size: 1.8rem;
+    }
+}
+
+/* Styling for the section and Title */
+.gallery-section {
+    padding: 50px 5%;
+    background-color: #fdfaf5;
+    font-family: 'Kurale', serif;
+    text-align: center;
+}
+
+.gallery-title {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* The Grid System */
+.masonry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 200px); /* Adjust height as needed */
+    gap: 15px;
+    max-width: 1300px;
+    margin: 0 auto;
+    /* Mapping the layout exactly like your image */
+    grid-template-areas: 
+        "img1 img2 img5 img7"
+        "img1 img3 img5 img7"
+        "img1 img4 img6 img8"
+        "img1 img4 img6 img9";
+}
+
+/* Assigning Items to Areas */
+.item-1 { grid-area: img1; } /* Long vertical image on left */
+.item-2 { grid-area: img2; }
+.item-3 { grid-area: img3; }
+.item-4 { grid-area: img4; } /* Vertical pair in 2nd column */
+.item-5 { grid-area: img5; } /* Wide horizontal on top-right-ish */
+.item-6 { grid-area: img6; } /* Large square-ish in middle */
+.item-7 { grid-area: img7; } /* Tall vertical on far right */
+.item-8 { grid-area: img8; } /* Small square */
+.item-9 { grid-area: img9; } /* Wide horizontal on bottom right */
+
+/* Common styling for all images */
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This ensures images don't stretch */
+    display: block;
+    border-radius: 4px; /* Slight rounding based on your screenshot */
+}
+
+/* Hover Effect for a professional feel */
+.grid-item img:hover {
+    filter: brightness(0.9);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+/* Responsive adjustment for Mobile */
+@media (max-width: 900px) {
+    .masonry-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas: none; /* Reverts to normal flow */
+        display: block;
+    }
+    .grid-item { margin-bottom: 15px; }
+}
+
+/* Base Styles */
+.testimonial-section {
+    padding: 60px 20px;
+    background-color: #fdfaf5; /* Consistent off-white bg */
+    font-family: 'Kurale', serif;
+    text-align: center;
+}
+
+.headline-container {
+    margin-bottom: 50px;
+}
+
+.main-title, .sub-title {
+    font-size: 2rem;
+    margin: 5px 0;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Card Layout */
+.testimonial-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+/* Card Styling */
+.testimonial-card {
+    background-color: #d1cfe2; /* The exact lavender shade */
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+    padding: 30px;
+    border-radius: 40px; /* Large rounded corners like image */
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Profile Header */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px; /* Square-ish rounded profile pics */
+    object-fit: cover;
+}
+
+.profile-info h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #444;
+}
+
+.profile-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Quote Text */
+.testimonial-content {
+    color: #333;
+}
+
+.quote-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.testimonial-content p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .testimonial-card {
+        min-width: 100%;
+    }
+}
+
+.faq-section {
+    padding: 60px 20px;
+    background-color: #fdfaf5;
+    font-family: 'Kurale', serif;
+    text-align: center;
+}
+
+.faq-title {
+    font-size: 2.2rem;
+    color: #333;
+    margin-bottom: 40px;
+    line-height: 1.3;
+}
+
+.faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Accordion Bar Styling */
+details {
+    background-color: #d1cfe2; /* The lavender color from image */
+    border-radius: 50px; /* High rounding for the pill look */
+    overflow: hidden;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+summary {
+    padding: 20px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none; /* Removes default arrow */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #2c2c2c;
+}
+
+/* Custom Icons (+ / -) */
+summary .icon::before {
+    content: "+";
+    font-size: 1.5rem;
+}
+
+details[open] summary .icon::before {
+    content: "-";
+    /* In your image, the minus is inside a small dark circle */
+    background: #5a4b81;
+    color: white;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+/* Content Area */
+.content {
+    padding: 0 40px 25px 40px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* Remove default marker for Chrome/Safari */
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Specific styling for the open state bar expansion */
+details[open] {
+    border-radius: 25px; /* Becomes slightly less pill-shaped when open */
+}
+
+
+
+
+
+
+
+   
+            
+
+           
+        /* --- FOOTER SECTION --- */
+        .main-footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            padding: 60px 50px 30px;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1.5fr 1fr 1.8fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .footer-logo-img {
+            height: 80px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            line-height: 1.1;
+        }
+
+        .footer-heading {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .footer-column ul li:hover {
+            color: var(--accent-green);
+        }
+
+        .footer-decor-img {
+            width: 100%;
+            max-width: 140px;
+            border: 5px solid var(--white);
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .contact-col p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #f0f0f0;
+        }
+
+        .get-in-touch {
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        /* SOCIAL MEDIA LINKS */
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-box {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .wa { background-color: #25D366; }
+        .yt { background-color: #FF0000; }
+        .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .fb { background-color: #4267B2; }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .main-header {
+                padding: 0 20px;
+            }
+        }
+   

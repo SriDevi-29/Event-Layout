@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Events Section</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kurale&display=swap" rel="stylesheet">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kurale&display=swap" rel="stylesheet">
+         
+    <style>
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            --header-bg: #1e141d;
+            --footer-bg: #4b2c4e;
+            --accent-green: #82CD47;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: #f9f9f9;
+        }
+
+        /* --- HEADER SECTION --- */
+        .main-header {
+            background-color: var(--header-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            height: 90px;
+            color: var(--white);
+            /* position: sticky; */
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 60px; /* Pixel perfect size to avoid stretching */
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            line-height: 1;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand-name small {
+            font-weight: 400;
+            font-size: 0.65rem;
+            letter-spacing: 3.5px;
+            color: #d1b3d1;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        /* The stylish cursive 'Home' link */
+        .nav-links a.active {
+            color: var(--accent-green);
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px;
+            font-weight: 400;
+            margin-right: 25px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-bar {
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 25px;
+            padding: 6px 15px;
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: var(--white);
+            outline: none;
+            width: 130px;
+            font-size: 14px;
+        }
+
+        .user-icon {
+            font-size: 1.6rem;
+            cursor: pointer;
+            opacity: 0.9;
+        }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+    font-family: 'Libre Baskerville', serif;
+    color: #333;
+    padding: 50px 20px;
+}
+
+.events-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.main-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #6d1e3d; /* Dark Maroon/Purple shade */
+    margin-bottom: 50px;
+}
+
+/* Grid Layout */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    justify-items: center;
+}
+
+/* Specific for the last centered item */
+.centered-card {
+    grid-column: span 2;
+    margin-top: 20px;
+}
+
+/* Card Styling */
+.event-card {
+    background: #f8f8fb;
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 480px;
+}
+
+/* The "Cloudy" Scalloped Border Shape */
+.image-wrapper {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background: #ddd;
+    /* This creates the wavy border effect seen in the screenshot */
+    border-radius: 100px / 50px;
+    position: relative;
+    margin-bottom: 20px;
+    border: 3px solid transparent;
+    /* Mask effect simulation using border-radius and clips */
+    mask-image: radial-gradient(circle, white 100%, black 100%);
+    clip-path: ellipse(50% 50% at 50% 50%); /* Simplified for compatibility */
+}
+
+/* Approximate Scalloped Shape using complex Border Radius */
+.sports-mask, .birthday-mask, .entertainment-mask, .wedding-mask, .corporate-mask, .religious-mask, .all-religious-mask {
+    border-radius: 80px 80px 80px 80px / 120px 120px 120px 120px;
+    /* Adjusting to match the Figma 'scalloped' look */
+    border-top-left-radius: 150px 100px;
+    border-top-right-radius: 150px 100px;
+    border-bottom-left-radius: 150px 100px;
+    border-bottom-right-radius: 150px 100px;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.event-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #5d2a75; /* Purple color from screenshot */
+    margin-top: 10px;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+    .centered-card {
+        grid-column: span 1;
+    }
+}
+
+
+
+
+         /* --- FOOTER SECTION --- */
+        .main-footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            padding: 60px 50px 30px;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1.5fr 1fr 1.8fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .footer-logo-img {
+            height: 80px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            line-height: 1.1;
+        }
+
+        .footer-heading {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .footer-column ul li:hover {
+            color: var(--accent-green);
+        }
+
+        .footer-decor-img {
+            width: 100%;
+            max-width: 140px;
+            border: 5px solid var(--white);
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .contact-col p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #f0f0f0;
+        }
+
+        .get-in-touch {
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        /* SOCIAL MEDIA LINKS */
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-box {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .wa { background-color: #25D366; }
+        .yt { background-color: #FF0000; }
+        .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .fb { background-color: #4267B2; }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .main-header {
+                padding: 0 20px;
+            }
+        }
+   
+    </style>
+</head>
+<body>
+
+     <header class="main-header">
+        <div class="logo-section">
+            <img src="header and footer/header image.jpg" alt="Logo" class="logo-img">
+            <div class="brand-name">
+                FUNNER<br><small>EVENTS</small>
+            </div>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="Event.html">Events</a>
+            <a href="About.html">About Us</a>
+            <a href="Vendor.html">Become a Vendor</a>
+            <a href="Contact.html">Contact Us</a>
+        </nav>
+
+        <div class="header-actions">
+            <div class="search-bar">
+                <input type="text" placeholder="Search">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="user-icon">
+                <i class="far fa-user-circle"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="events-container">
+        <h1 class="main-title">Our Events</h1>
+        <p class="quote">"An event is not over until everyone stops talking about it."</p>
+
+        <div class="events-grid">
+            <div class="event-card">
+                <div class="image-wrapper sports-mask">
+                    <img src="Event images/3C4A0534edit-1-scaled.jpg" alt="Sports Events">
+                </div>
+                <h2 class="event-name">Sports Events</h2>
+            </div>
+
+            <div class="event-card">
+                <div class="image-wrapper birthday-mask">
+                    <img src="Event images/photo_2024-10-17_23-30-47-720x575.jpg" alt="Birthday Events">
+                </div>
+                <h2 class="event-name">Birthday Events</h2>
+            </div>
+
+            <div class="event-card">
+                <div class="image-wrapper entertainment-mask">
+                    <img src="Event images/Srinidhi-Rishi-Taj+Fishermans+Cove-0830.jpg" alt="Entertainment Events">
+                </div>
+                <h2 class="event-name">Entertainment Events</h2>
+            </div>
+
+            <div class="event-card">
+                <div class="image-wrapper wedding-mask">
+                    <img src="Event images/wed.jpg" alt="Wedding Events">
+                </div>
+                <h2 class="event-name">Wedding Events</h2>
+            </div>
+
+            <div class="event-card">
+                <div class="image-wrapper corporate-mask">
+                    <img src="Event images/corporate-event-header.jpg" alt="Corporate Events">
+                </div>
+                <h2 class="event-name">Corporate Events</h2>
+            </div>
+
+            <div class="event-card">
+                <div class="image-wrapper religious-mask">
+                    <img src="Event images/20687115616_f6a4ee38be_o(1).jpg" alt="Religious Festival Events">
+                </div>
+                <h2 class="event-name">Religious Festival Events</h2>
+            </div>
+
+            <div class="event-card centered-card">
+                <div class="image-wrapper all-religious-mask">
+                    <img src="Event images/wedding-videography-services-1505984902-3342095.jpeg" alt="All Type of Religious & Family Events">
+                </div>
+                <h2 class="event-name">All Type of Religious & Family Events</h2>
+            </div>
+        </div>
+    </main>
+
+ <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <img src="header and footer/header image.jpg" alt="Logo" class="footer-logo-img">
+                <p class="footer-brand">FUNNER<br><small>EVENTS</small></p>
+            </div>
+
+            <div class="footer-column">
+                <ul class="footer-nav">
+                    <li>Home</li>
+                    <li>Events</li>
+                    <li>Become a Vendor</li>
+                    <li>About Us</li>
+                    <li>Contact Us</li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3 class="footer-heading">Our Services</h3>
+                <ul>
+                    <li>Wedding Events</li>
+                    <li>Corporate Events</li>
+                    <li>Entertainment Events</li>
+                    <li>Sports Events</li>
+                    <li>All Type Of Family Events</li>
+                </ul>
+            </div>
+
+            <div class="footer-column img-col">
+                <img src="header and footer/footer image.jpg" alt="Decor" class="footer-decor-img">
+            </div>
+
+            <div class="footer-column contact-col">
+                <h3 class="footer-heading">Contact:</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 21, Amman Nagar, RMK Road, Karur-26</p>
+                <p><i class="fas fa-phone"></i> +91 92155 62145</p>
+                <p><i class="fas fa-envelope"></i> Funnerevent.in</p>
+                
+                <p class="get-in-touch">Get in Touch</p>
+                <div class="social-icons">
+                    <a href="https://wa.me/919215562145" target="_blank" class="social-box wa"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" target="_blank" class="social-box yt"><i class="fab fa-youtube"></i></a>
+                    <a href="#" target="_blank" class="social-box ig"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank" class="social-box fb"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+</html>
